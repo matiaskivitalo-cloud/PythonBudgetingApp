@@ -17,9 +17,10 @@ def main():
         print("\nBudgeting App Menu:")
         print("1. Add Transaction")
         print("2. View Transactions")
-        print("3. Exit")
+        print("3. View Balance")
+        print("4. Exit")
 
-        choice = input("Enter your choice (1-3): ")
+        choice = input("Enter your choice (1-4): ")
 
         if choice == "1":
             amount = float(input("Enter the amount: "))
@@ -40,6 +41,10 @@ def main():
                     print(transaction)
 
         elif choice == "3":
+            balance = database.get_balance()
+            print(f"Current Balance: ${balance:.2f}")
+
+        elif choice == "4":
             print("Exiting the app. Goodbye!")
             break
 

@@ -29,6 +29,8 @@ def add_transaction(transaction):
         "INSERT INTO transactions (amount, type, date, description, category) VALUES (?, ?, ?, ?, ?)",
         (transaction.amount, transaction.type, transaction.date, transaction.description, transaction.category)
     )
+    transaction_id = cursor.lastrowid
+    transaction.id = transaction_id  # Set the ID of the transaction object
     connection.commit()
     connection.close()
 
@@ -52,3 +54,12 @@ def get_all_transactions():
         )
         transaction_objects_dict[transaction[0]] = transaction_obj
     return transaction_objects_dict
+
+def get_balance():
+    """Calculate and return the current balance based on all transactions."""
+    connection = sqlite3.connect("budgeting_app.db")
+    cursor = connection.cursor()
+    cursor.execute("SELECT SUM(amount) FROM transactions")
+    balance = cursor.fetchone()[0]
+    connection.close()
+    return balance if balance is not None else 0.0
