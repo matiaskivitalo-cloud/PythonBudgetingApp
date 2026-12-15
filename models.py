@@ -6,14 +6,18 @@ class Transaction:
     def __init__(self, amount, date, description, id=None, category=None):
         self.id = id
         self.amount = amount
-        self.type = "income" if amount >= 0 else "expense"
+        self.type = "Income" if amount >= 0 else "Expense"
         self.date = date
         self.description = description
         self.category = category  # Optional category for the transaction
 
 
     def __str__(self):
-        return f"Transaction(id={self.id}, type={self.type}, amount={self.amount}, date={self.date}, description='{self.description}', category={self.category})"
+        return (
+            f"Transaction ID = {self.id}\n"
+            f"{self.amount:.2f} {self.date} { self.type} {self.category}\n"
+            f"{self.description}\n"
+        )
 
     def set_category(self, category):
         """Set the category for the transaction."""

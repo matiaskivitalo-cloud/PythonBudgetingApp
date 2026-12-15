@@ -25,10 +25,12 @@ def main():
         print("4. Delete Transaction")
         print("5. Exit")
 
-        choice = input("Enter your choice (1-5): ")
+        choice = input(f"\nEnter your choice (1-5):")
+        print(f"\nYou selected option {choice}.\n")
 
         if choice == "1":
             try:
+                print("For spending, enter a negative amount. For income, enter a positive amount.")
                 amount = float(input("Enter the amount: "))
             except ValueError:
                 print("Invalid input. Please enter a valid amount.")
@@ -53,6 +55,7 @@ def main():
             if not transactions:
                 print("No transactions found.")
             else:
+                print("Transactions:")
                 for transaction_id, transaction in transactions.items():
                     print(transaction)
 

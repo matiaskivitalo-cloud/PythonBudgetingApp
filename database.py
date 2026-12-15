@@ -72,4 +72,4 @@ def delete_transaction(transaction_id):
     deleted_rows = cursor.rowcount
     connection.commit()
     connection.close()
-    return deleted_rows > 0  # Return True if a row was deleted, False otherwise
+    return
