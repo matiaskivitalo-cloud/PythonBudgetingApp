@@ -1,14 +1,14 @@
 "GUI for the budgeting app using customtkinter. This module provides a graphical user interface for the budgeting application, allowing users to interact with the app through buttons, labels, and other GUI elements."
 
+from datetime import datetime
+
+from tkinter import messagebox
+
 import customtkinter as ctk
 
 import database
 
-from tkinter import messagebox
-
 from models import Transaction
-
-from datetime import datetime
 
 database.initialize_database()
 
@@ -112,7 +112,6 @@ def view_transactions():
     transactions_window.grab_set()
     transactions_window.focus()
 
-    # 1. Suodatuspalkki (ajanjakso + kategoria)
     filter_frame = ctk.CTkFrame(transactions_window)
     filter_frame.pack(fill="x", padx=10, pady=(10, 5))
 
@@ -125,7 +124,6 @@ def view_transactions():
     category_filter_entry = ctk.CTkEntry(filter_frame, placeholder_text="Category")
     category_filter_entry.pack(side="left", padx=5, pady=8, expand=True, fill="x")
 
-    # 2. Income / Expense -erottelu
     type_var = ctk.StringVar(value="All")
     type_selector = ctk.CTkSegmentedButton(
         transactions_window,
@@ -135,18 +133,16 @@ def view_transactions():
     )
     type_selector.pack(fill="x", padx=10, pady=5)
 
-    # 3. Vieritettävä tapahtumalista
     scroll_frame = ctk.CTkScrollableFrame(transactions_window)
     scroll_frame.pack(fill="both", expand=True, padx=10, pady=5)
 
-    # 4. Yhteenvetopalkki alareunaan (ajanjakson summat)
     summary_frame = ctk.CTkFrame(transactions_window)
     summary_frame.pack(fill="x", padx=10, pady=(5, 10))
 
     income_sum_label = ctk.CTkLabel(summary_frame, text="Income: +0.00€", text_color="#4CAF50", font=("Arial", 13, "bold"))
     income_sum_label.pack(side="left", padx=15, pady=10, expand=True)
 
-    expense_sum_label = ctk.CTkLabel(summary_frame, text="Expenses: -0.00€", text_color="#F44336", font=("Arial", 13, "bold"))
+    expense_sum_label = ctk.CTkLabel(summary_frame, text="Expenses: 0.00€", text_color="#F44336", font=("Arial", 13, "bold"))
     expense_sum_label.pack(side="left", padx=15, pady=10, expand=True)
 
     net_sum_label = ctk.CTkLabel(summary_frame, text="Net: 0.00€", font=("Arial", 13, "bold"))
@@ -167,25 +163,21 @@ def view_transactions():
         found_any = False
 
         for transaction_id, transaction in transactions.items():
-            # Ajanjakson tarkistus
             if start_date and transaction.date < start_date:
                 continue
             if end_date and transaction.date > end_date:
                 continue
 
-            # Kategorian tarkistus
             tx_category = (transaction.category or "").lower()
             if category_query and category_query not in tx_category:
                 continue
 
-            # Income / Expense -suodatus
             is_income = transaction.amount >= 0
             if selected_type == "Income" and not is_income:
                 continue
             if selected_type == "Expense" and is_income:
                 continue
 
-            # Laske ajanjakson summat
             if is_income:
                 total_income += transaction.amount
             else:
@@ -217,7 +209,6 @@ def view_transactions():
             no_match_label = ctk.CTkLabel(scroll_frame, text="No matching transactions found.")
             no_match_label.pack(pady=20)
 
-        # Päivitä alareunan yhteenveto
         net_total = total_income + total_expense
         income_sum_label.configure(text=f"Income: +{total_income:.2f}€")
         expense_sum_label.configure(text=f"Expenses: {total_expense:.2f}€")
