@@ -2,6 +2,11 @@
 
 A desktop budgeting application built with Python, SQLite, and `customtkinter`. It allows you to track income and expenses, filter transactions by date range or category, and monitor your balance in real time through a modern dark-themed GUI (with a CLI option also available).
 
+<img width="947" height="575" alt="image" src="https://github.com/user-attachments/assets/de744aaf-9e53-420e-aaec-e8f5e300115d" />
+<img width="386" height="423" alt="image" src="https://github.com/user-attachments/assets/f78e2894-ee5c-464b-8150-0f99c7db3c18" />
+
+
+
 ## Features
 
 * **Real-Time Balance Tracking:** Displays your current balance on the main dashboard and updates automatically whenever transactions are added or deleted.
