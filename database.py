@@ -63,3 +63,13 @@ def get_balance():
     balance = cursor.fetchone()[0]
     connection.close()
     return balance if balance is not None else 0.0
+
+def delete_transaction(transaction_id):
+    """Delete a transaction from the database by its ID."""
+    connection = sqlite3.connect("budgeting_app.db")
+    cursor = connection.cursor()
+    cursor.execute("DELETE FROM transactions WHERE id = ?", (transaction_id,))
+    deleted_rows = cursor.rowcount
+    connection.commit()
+    connection.close()
+    return deleted_rows > 0  # Return True if a row was deleted, False otherwise
